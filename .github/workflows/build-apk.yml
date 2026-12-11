@@ -38,11 +38,29 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       
+      
+      - name: Fix Java Kotlin target
+        run: |
+          cd "$PROJECT_DIR"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace("VERSION_1_8", "VERSION_17")
+          s = s.replace('"1.8"', '"17"')
+          s = s.replace("'1.8'", "'17'")
+          p.write_text(s)
+
+          print("=== KONFIGURASI APP ===")
+          print(s)
+          PY
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
           gradle assembleDebug
+          
 
 
       - name: Upload APK
