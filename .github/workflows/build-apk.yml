@@ -37,10 +37,13 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
           gradle assembleDebug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
