@@ -37,8 +37,6 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      
-      
       - name: Fix Java Kotlin target
         run: |
           cd "$PROJECT_DIR"
