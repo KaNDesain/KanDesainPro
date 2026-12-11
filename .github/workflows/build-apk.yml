@@ -42,25 +42,38 @@ jobs:
           cd "$PROJECT_DIR"
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
           p = Path("app/build.gradle.kts")
           s = p.read_text()
-          s = s.replace("VERSION_1_8", "VERSION_17")
-          s = s.replace('"1.8"', '"17"')
-          s = s.replace("'1.8'", "'17'")
-          p.write_text(s)
 
-          print("=== KONFIGURASI APP ===")
+          block = """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          """
+
+          s, count = re.subn(
+              r'android\s*\{',
+              lambda m: block,
+              s,
+              count=1
+          )
+
+          if count == 0:
+              raise SystemExit("Blok android tidak ditemukan")
+
+          p.write_text(s)
+          print("=== HASIL PERBAIKAN ===")
           print(s)
           PY
-
+      
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
           gradle assembleDebug
           
-
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
