@@ -29,7 +29,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o KaNdesainPro_Android_MVP03.zip -d project
+          unzip -o KaNdesainPro_Update_RAB.zip -d project
           PROJECT_DIR=$(find project -name settings.gradle.kts -printf '%h\n' | head -n 1)
           if [ -z "$PROJECT_DIR" ]; then
             echo "File settings.gradle.kts tidak ditemukan"
